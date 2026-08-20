@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case de Sucesso: Tork Automóveis | Performance Comercial</title>
+    <!-- Chosen Palette: Earthy Natural Harmony (Linen/Sand Background #FAF8F5, Deep Espresso Charcoal #1C1B1A, Soft Forest/Sage Green #2E6F40, Warm Terracotta/Clay #C25E00 & Ochre Accent) -->
+    <!-- Application Structure Plan: 
+         An organic, natural-styled single-page dashboard presenting the commercial performance of Tork Automóveis:
+         1. Hero Header & Executive Summary: Clean, warm layout showcasing team efficiency (2 founders), sales milestone, and key growth indicators.
+         2. Sales Performance & Channel Analytics: Chart.js Bar/Line Combo and Doughnut charts with earthy sage, terracotta, and ochre colors.
+         3. Humanized Sales Method Funnel: 4-step organic flow highlighting lead capture, qualification, video presentation, and delivery.
+         4. Chronological Timeline: Filterable milestone cards with soft stone borders and natural status pills.
+         5. Strategic Pillars Matrix: Clean tabbed interface covering Sales, Marketing, Lean Operations, and Local Authority.
+         6. Dynamic Revenue Simulator: Natural range sliders allowing interactive projections based on inventory turn and ticket price.
+         Rationale: Organic colors and warm neutral typography create a welcoming, professional feel that reflects authentic human relationships in automobile sales.
+    -->
+    <!-- Visualization & Content Choices:
+         - Stock & Sales Combo Chart: Chart.js (Canvas) -> Styled with Forest Sage Green (#2E6F40) and Warm Terracotta (#C25E00).
+         - Sales Channel Mix: Chart.js (Canvas) -> Organic palette (Sage, Terracotta, Ochre, Sand).
+         - Interactive Sales Funnel & Process: Rounded card flow with clear, natural hierarchy.
+         - Simulator: Dynamic math engine calculated dynamically in JS.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 380px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 340px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-[#FAF8F5] text-stone-800 font-sans antialiased selection:bg-amber-800 selection:text-amber-50">
+
+    <!-- Organic Header -->
+    <header class="sticky top-0 z-50 bg-[#1C1B1A] text-stone-200 shadow-sm border-b border-stone-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <span class="bg-[#C25E00] text-amber-50 font-black px-3 py-1 rounded-lg text-lg tracking-wider">TORK</span>
+                <div class="flex flex-col">
+                    <span class="font-bold text-sm tracking-wide text-stone-100">Tork Automóveis</span>
+                    <span class="text-xs text-stone-400">Thiago & Camila Dourado • Votuporanga-SP</span>
+                </div>
+            </div>
+            <nav class="hidden md:flex space-x-6 text-sm font-medium text-stone-300">
+                <a href="#resumo" class="hover:text-amber-400 transition-colors">Resumo</a>
+                <a href="#performance-vendas" class="hover:text-amber-400 transition-colors">Desempenho Comercial</a>
+                <a href="#funil-vendas" class="hover:text-amber-400 transition-colors">Método de Vendas</a>
+                <a href="#linha-do-tempo" class="hover:text-amber-400 transition-colors">Linha do Tempo</a>
+                <a href="#pilares" class="hover:text-amber-400 transition-colors">Pilares</a>
+                <a href="#simulador" class="hover:text-amber-400 transition-colors">Simulador</a>
+            </nav>
+            <span class="bg-emerald-950/80 text-emerald-300 text-xs font-semibold px-3 py-1.5 rounded-full border border-emerald-700/40 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                Destaque Comercial G30
+            </span>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+
+        <!-- Executive Summary Section -->
+        <section id="resumo" class="bg-[#FFFDF9] rounded-3xl p-6 sm:p-10 shadow-sm border border-stone-200/80">
+            <div class="max-w-3xl">
+                <span class="text-xs font-bold text-[#C25E00] uppercase tracking-widest bg-amber-50 px-3 py-1 rounded-md border border-amber-200/60">Análise de Performance Comercial</span>
+                <h1 class="text-3xl sm:text-4xl font-extrabold text-stone-900 mt-4 tracking-tight">
+                    Case de Sucesso de Vendas: Tork Automóveis
+                </h1>
+                <p class="mt-4 text-stone-600 leading-relaxed text-base sm:text-lg">
+                    A história comercial da Tork Automóveis exemplifica a <strong>força do relacionamento humanizado e da eficiência operacional</strong>. Gerenciada exclusivamente pelos sócios Thiago e Camila Dourado, a empresa superou a dependência passiva de portais de anúncios, dobrou seu volume mensal de vendas e alcançou a prestigiada <strong>Placa de Meta de Vendas da Consultoria G30</strong>.
+                </p>
+            </div>
+
+            <!-- Context Intro Card -->
+            <div class="mt-6 bg-[#F5F2EC] rounded-2xl p-5 border border-stone-200 text-sm text-stone-700 leading-relaxed">
+                <p>
+                    <strong>Visão do Estudo de Caso:</strong> Acompanhe a evolução real das vendas mês a mês, a rotação do pátio de seminovos, as fontes geradoras de clientes e o funil de atendimento em 4 etapas utilizado para fechar veículos com tíquete médio de R$ 60 mil.
+                </p>
+            </div>
+
+            <!-- KPI Cards Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
+                <div class="bg-[#FAF6EE] p-5 rounded-2xl border border-amber-200/80 text-center hover:border-amber-400 transition-colors">
+                    <span class="text-stone-500 text-xs font-semibold uppercase tracking-wider block">Maior Conquista</span>
+                    <span class="text-2xl sm:text-3xl font-black text-[#C25E00] mt-1 block">Placa de Meta</span>
+                    <span class="text-xs font-medium text-amber-800 mt-1 inline-block">7 Vendas em Maio/2026</span>
+                </div>
+                <div class="bg-[#F5F7F3] p-5 rounded-2xl border border-stone-200 text-center hover:border-emerald-400 transition-colors">
+                    <span class="text-stone-500 text-xs font-semibold uppercase tracking-wider block">Evolução Mensal</span>
+                    <span class="text-2xl sm:text-3xl font-black text-stone-900 mt-1 block">4 &#8594; 8</span>
+                    <span class="text-xs font-medium text-[#2E6F40] mt-1 inline-block">+100% em Veículos/Mês</span>
+                </div>
+                <div class="bg-[#FAF8F5] p-5 rounded-2xl border border-stone-200 text-center hover:border-amber-400 transition-colors">
+                    <span class="text-stone-500 text-xs font-semibold uppercase tracking-wider block">Tíquete Médio</span>
+                    <span class="text-2xl sm:text-3xl font-black text-stone-800 mt-1 block">R$ 60.000</span>
+                    <span class="text-xs font-medium text-stone-500 mt-1 inline-block">Valor Médio por Veículo</span>
+                </div>
+                <div class="bg-[#F5F7F3] p-5 rounded-2xl border border-stone-200 text-center hover:border-emerald-400 transition-colors">
+                    <span class="text-stone-500 text-xs font-semibold uppercase tracking-wider block">Time de Vendas</span>
+                    <span class="text-2xl sm:text-3xl font-black text-[#2E6F40] mt-1 block">2 Sócios</span>
+                    <span class="text-xs font-medium text-emerald-800 mt-1 inline-block">Thiago & Camila</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sales Performance Dashboard Section -->
+        <section id="performance-vendas" class="space-y-6">
+            <div class="bg-[#FFFDF9] rounded-3xl p-6 sm:p-10 shadow-sm border border-stone-200/80">
+                <div class="border-b border-stone-200/60 pb-4 mb-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <h2 class="text-2xl font-bold text-stone-900">Evolução de Vendas & Origem dos Compradores</h2>
+                            <p class="text-sm text-stone-500 mt-1">
+                                Relação direta entre volume negociado, pátio disponível e canais geradores de oportunidade.
+                            </p>
+                        </div>
+                        <span class="text-xs font-bold bg-[#EBF3EC] text-[#2E6F40] px-3.5 py-1.5 rounded-full border border-emerald-200 self-start sm:self-auto">
+                            Giro Médio de Pátio: ~50% ao Mês
+                        </span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                    <!-- Chart 1 Container: Sales vs Stock -->
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-base font-bold text-stone-800">Vendas Realizadas vs. Estoque Disponível</h3>
+                            <span class="text-xs font-semibold text-stone-600 bg-stone-100 px-2.5 py-1 rounded-md">Nov/25 - Jul/26</span>
+                        </div>
+                        <p class="text-xs text-stone-500">
+                            Em maio/26, mesmo com estoque restrito (13 carros), a loja fechou 7 vendas e garantiu a Placa de Meta G30.
+                        </p>
+                        <div class="chart-container">
+                            <canvas id="salesVsStockChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Chart 2 Container: Sales Channels -->
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-base font-bold text-stone-800">Origem das Vendas por Canal</h3>
+                            <span class="text-xs font-semibold text-stone-600 bg-stone-100 px-2.5 py-1 rounded-md">Atração & Fechamento</span>
+                        </div>
+                        <p class="text-xs text-stone-500">
+                            Participação estimada dos canais de atração nos fechamentos de contratos de seminovos.
+                        </p>
+                        <div class="chart-container">
+                            <canvas id="salesChannelChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Sales Funnel & Process Section -->
+        <section id="funil-vendas" class="bg-[#FFFDF9] rounded-3xl p-6 sm:p-10 shadow-sm border border-stone-200/80 space-y-6">
+            <div class="border-b border-stone-200/60 pb-4">
+                <h2 class="text-2xl font-bold text-stone-900">O Processo Comercial da Tork Automóveis</h2>
+                <p class="text-sm text-stone-500 mt-1">
+                    Como uma equipe enxuta de duas pessoas estruturou uma rotina de alta conversão do primeiro contato até a entrega.
+                </p>
+            </div>
+
+            <!-- Steps Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                
+                <!-- Step 1 -->
+                <div class="bg-[#FAF8F5] p-5 rounded-2xl border border-stone-200/90 relative flex flex-col justify-between hover:border-amber-300 transition-colors">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="w-8 h-8 rounded-xl bg-[#C25E00] text-amber-50 font-bold text-xs flex items-center justify-center shadow-sm">1</span>
+                            <span class="text-[10px] font-bold text-stone-400 uppercase tracking-wider">Atração</span>
+                        </div>
+                        <h3 class="font-bold text-stone-900 text-sm">Lives & Vídeos Dinâmicos</h3>
+                        <p class="text-xs text-stone-600 mt-2 leading-relaxed">
+                            Vídeos editados pelo Thiago (CapCut Pro) com cortes ágeis e transmissões (Live Shop) que trazem o cliente pronto para conversar no WhatsApp.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-stone-200 text-[11px] font-semibold text-[#C25E00]">
+                        &#8594; Transparência e desejo
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="bg-[#FAF8F5] p-5 rounded-2xl border border-stone-200/90 relative flex flex-col justify-between hover:border-amber-300 transition-colors">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="w-8 h-8 rounded-xl bg-[#C25E00] text-amber-50 font-bold text-xs flex items-center justify-center shadow-sm">2</span>
+                            <span class="text-[10px] font-bold text-stone-400 uppercase tracking-wider">Qualificação</span>
+                        </div>
+                        <h3 class="font-bold text-stone-900 text-sm">Triagem Ágil com Camila</h3>
+                        <p class="text-xs text-stone-600 mt-2 leading-relaxed">
+                            Atendimento imediato no WhatsApp. Coleta rápida de informações sobre troca, financiamento e perfil de entrada.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-stone-200 text-[11px] font-semibold text-[#C25E00]">
+                        &#8594; Resposta rápida sem atrito
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="bg-[#FAF8F5] p-5 rounded-2xl border border-stone-200/90 relative flex flex-col justify-between hover:border-amber-300 transition-colors">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="w-8 h-8 rounded-xl bg-[#C25E00] text-amber-50 font-bold text-xs flex items-center justify-center shadow-sm">3</span>
+                            <span class="text-[10px] font-bold text-stone-400 uppercase tracking-wider">Negociação</span>
+                        </div>
+                        <h3 class="font-bold text-stone-900 text-sm">Apresentação VIP em Vídeo</h3>
+                        <p class="text-xs text-stone-600 mt-2 leading-relaxed">
+                            Thiago envia vídeos personalizados em 1:1 mostrando detalhes específicos do carro desejado, eliminando dúvidas antes do test drive.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-stone-200 text-[11px] font-semibold text-[#C25E00]">
+                        &#8594; Segurança na decisão
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="bg-[#F3F7F4] p-5 rounded-2xl border border-emerald-200/80 relative flex flex-col justify-between hover:border-emerald-400 transition-colors">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="w-8 h-8 rounded-xl bg-[#2E6F40] text-emerald-50 font-bold text-xs flex items-center justify-center shadow-sm">4</span>
+                            <span class="text-[10px] font-bold text-emerald-800 uppercase tracking-wider">Fechamento</span>
+                        </div>
+                        <h3 class="font-bold text-stone-900 text-sm">Test Drive & Entrega Festiva</h3>
+                        <p class="text-xs text-stone-600 mt-2 leading-relaxed">
+                            Agendamento da visita para fechar contrato. A entrega do carro vira celebração registrada em vídeo para gerar prova social nas redes.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-emerald-200 text-[11px] font-bold text-[#2E6F40]">
+                        &#9733; Fonte constante de indicações
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Key Sales Highlights Banner -->
+            <div class="bg-[#1C1B1A] text-stone-200 p-6 rounded-2xl space-y-3">
+                <h3 class="font-bold text-lg text-amber-400 flex items-center gap-2">
+                    <span>&#127942;</span> Conquista de Maio de 2026: A Placa de Meta de Vendas G30
+                </h3>
+                <p class="text-xs text-stone-300 leading-relaxed">
+                    Em maio/2026, com apenas 13 carros em estoque, a Tork Automóveis bateu a meta estipulada e vendeu 7 seminovos em um único mês (giro superior a 50% do pátio). Aplicando a velocidade de resposta no WhatsApp e a nutrição de leads da consultoria, Thiago e Camila receberam a cobiçada <strong>Placa de Meta da Consultoria G30</strong>.
+                </p>
+            </div>
+        </section>
+
+        <!-- Interactive Timeline Section -->
+        <section id="linha-do-tempo" class="bg-[#FFFDF9] rounded-3xl p-6 sm:p-10 shadow-sm border border-stone-200/80 space-y-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-stone-200/60 pb-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-stone-900">Linha do Tempo das Conquistas</h2>
+                    <p class="text-sm text-stone-500 mt-1">
+                        Acompanhe os marcos históricos da loja. Filtre pelas categorias comercial, marketing ou autoridade.
+                    </p>
+                </div>
+
+                <!-- Category Filters -->
+                <div class="flex flex-wrap gap-2" id="timelineFilters">
+                    <button data-filter="all" class="filter-btn active text-xs font-semibold px-3.5 py-1.5 rounded-xl bg-[#1C1B1A] text-amber-50 shadow-sm transition-all">Todos os Marcos</button>
+                    <button data-filter="comercial" class="filter-btn text-xs font-semibold px-3.5 py-1.5 rounded-xl bg-stone-100 text-stone-700 hover:bg-stone-200 transition-all">Comercial & Vendas</button>
+                    <button data-filter="marketing" class="filter-btn text-xs font-semibold px-3.5 py-1.5 rounded-xl bg-stone-100 text-stone-700 hover:bg-stone-200 transition-all">Marketing & Conteúdo</button>
+                    <button data-filter="autoridade" class="filter-btn text-xs font-semibold px-3.5 py-1.5 rounded-xl bg-stone-100 text-stone-700 hover:bg-stone-200 transition-all">Autoridade & Eventos</button>
+                </div>
+            </div>
+
+            <!-- Timeline Items Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="timelineGrid">
+                
+                <!-- Nov 2025 -->
+                <div class="timeline-item bg-[#FAF8F5] border border-stone-200/90 rounded-2xl p-5 hover:shadow-md transition-shadow" data-category="comercial">
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="text-xs font-bold text-[#C25E00] bg-amber-50 px-2.5 py-0.5 rounded-md border border-amber-200/50">Novembro / 2025</span>
+                        <span class="text-[10px] font-semibold text-stone-400 uppercase">Início</span>
+                    </div>
+                    <h3 class="font-bold text-stone-900 text-base">Entrada na Consultoria G30</h3>
+                    <p class="text-xs text-stone-600 mt-2 leading-relaxed">
+                        Início da reestruturação comercial. Estoque inicial com 9 veículos e organização da rotina de vendas dividida entre Thiago e Camila.
+                    </p>
+                </div>
+
+                <!-- Jan 2026 -->
+                <div class="timeline-item bg-[#FAF8F5] border border-stone-200/90 rounded-2xl p-5 hover:shadow-md transition-shadow" data-category="marketing">
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="text-xs font-bold text-[#C25E00] bg-amber-50 px-2.5 py-0.5 rounded-md border border-amber-200/50">Janeiro / 2026</span>
+                        <span class="text-[10px] font-semibold text-stone-400 uppercase">CapCut Pro</span>
+                    </div>
+                    <h3 class="font-bold text-stone-900 text-base">Evolução dos Vídeos de Oferta</h3>
+                    <p class="text-xs text-stone-600 mt-2 leading-relaxed">
+                        Thiago assume a edição no CapCut Pro. Especialista de vídeo (Thairone) elogia o dinamismo, cortes precisos e uso de legendas animadas.
+                    </p>
+                </div>
+
+                <!-- Mar 2026 -->
+                <div class="timeline-item bg-[#FAF8F5] border border-stone-200/90 rounded-2xl p-5 hover:shadow-md transition-shadow" data-category="comercial">
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="text-xs font-bold text-[#C25E00] bg-amber-50 px-2.5 py-0.5 rounded-md border border-amber-200/50">Março / 2026</span>
+                        <span class="text-[10px] font-semibold text-stone-400 uppercase">Live Shop</span>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-base">Live de Vendas do Consumidor</h3>
+                    <p class="text-xs text-stone-600 mt-2 leading-relaxed">
+                        Transmissão ao vivo apresentando Virtus e Argo Trekking com uso de TV 360 no estúdio e ofertas com foco em atendimento direto no WhatsApp.
+                    </p>
+                </div>
+
+                <!-- Abr 2026 -->
+                <div class="timeline-item bg-[#FAF8F5] border border-stone-200/90 rounded-2xl p-5 hover:shadow-md transition-shadow" data-category="marketing">
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="text-xs font-bold text-[#C25E00] bg-amber-50 px-2.5 py-0.5 rounded-md border border-amber-200/50">Abril / 2026</span>
+                        <span class="text-[10px] font-semibold text-stone-400 uppercase">Loja Física</span>
+                    </div>
+                    <h3 class="font-bold text-stone-900 text-base">Ação de Tráfego e Loja Cheia</h3>
+                    <p class="text-xs text-stone-600 mt-2 leading-relaxed">
+                        Camila comanda ação presencial na loja física combinada a tráfego pago (R$ 1.000). Resultado qualificado pelo CS como "grande sucesso".
+                    </p>
+                </div>
+
+                <!-- Mai 2026 -->
+                <div class="timeline-item bg-[#FAF6EE] border border-amber-300 rounded-2xl p-5 hover:shadow-md transition-shadow" data-category="comercial">
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="text-xs font-bold text-amber-900 bg-amber-100 px-2.5 py-0.5 rounded-md">Maio / 2026</span>
+                        <span class="text-[10px] font-bold text-[#C25E00] uppercase">Destaque Maior</span>
+                    </div>
+                    <h3 class="font-bold text-stone-900 text-base">Meta de Vendas & Placa G30</h3>
+                    <p class="text-xs text-stone-700 mt-2 leading-relaxed">
+                        Atingimento oficial da meta do mês com 7 veículos vendidos a partir de um pátio de 13 carros, garantindo a premiação em placa.
+                    </p>
+                </div>
+
+                <!-- Jun 2026 -->
+                <div class="timeline-item bg-[#FAF8F5] border border-stone-200/90 rounded-2xl p-5 hover:shadow-md transition-shadow" data-category="autoridade">
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="text-xs font-bold text-[#C25E00] bg-amber-50 px-2.5 py-0.5 rounded-md border border-amber-200/50">Junho / 2026</span>
+                        <span class="text-[10px] font-semibold text-stone-400 uppercase">Networking</span>
+                    </div>
+                    <h3 class="font-bold text-stone-900 text-base">Anfitriões do "Work Café"</h3>
+                    <p class="text-xs text-stone-600 mt-2 leading-relaxed">
+                        Encontro presencial na loja para 10 empresários locais e parceiros comerciais de Votuporanga, estimulando vendas por indicação.
+                    </p>
+                </div>
+
+                <!-- Jul 2026 -->
+                <div class="timeline-item bg-[#FAF8F5] border border-stone-200/90 rounded-2xl p-5 hover:shadow-md transition-shadow" data-category="autoridade">
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="text-xs font-bold text-[#C25E00] bg-amber-50 px-2.5 py-0.5 rounded-md border border-amber-200/50">Julho / 2026</span>
+                        <span class="text-[10px] font-semibold text-stone-400 uppercase">Reconhecimento</span>
+                    </div>
+                    <h3 class="font-bold text-stone-900 text-base">Consolidado como Case de Sucesso</h3>
+                    <p class="text-xs text-stone-600 mt-2 leading-relaxed">
+                        A CS Raissa concede convites cortesia para evento VIP na sede da Altavaliar, reconhecendo a Tork como loja modelo na aplicação do método G30.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Detailed Pillars Section (Tabs) -->
+        <section id="pilares" class="bg-[#FFFDF9] rounded-3xl p-6 sm:p-10 shadow-sm border border-stone-200/80 space-y-6">
+            <div class="border-b border-stone-200/60 pb-4">
+                <h2 class="text-2xl font-bold text-stone-900">Pilares Estratégicos da Operação</h2>
+                <p class="text-sm text-stone-500 mt-1">
+                    Análise aprofundada das diretrizes executadas pelos sócios em cada área da empresa.
+                </p>
+            </div>
+
+            <!-- Tabs Navigation -->
+            <div class="flex flex-wrap gap-2 border-b border-stone-200/60 pb-2">
+                <button onclick="switchTab('comercial-tab')" id="tab-btn-comercial-tab" class="tab-btn active px-4 py-2 text-sm font-bold text-[#C25E00] border-b-2 border-[#C25E00] transition-all">
+                    1. Comercial & Vendas
+                </button>
+                <button onclick="switchTab('marketing-tab')" id="tab-btn-marketing-tab" class="tab-btn px-4 py-2 text-sm font-semibold text-stone-500 hover:text-stone-800 transition-all">
+                    2. Marketing & Posicionamento
+                </button>
+                <button onclick="switchTab('operacao-tab')" id="tab-btn-operacao-tab" class="tab-btn px-4 py-2 text-sm font-semibold text-stone-500 hover:text-stone-800 transition-all">
+                    3. Operação Enxuta & G30
+                </button>
+                <button onclick="switchTab('autoridade-tab')" id="tab-btn-autoridade-tab" class="tab-btn px-4 py-2 text-sm font-semibold text-stone-500 hover:text-stone-800 transition-all">
+                    4. Autoridade & Podcast
+                </button>
+            </div>
+
+            <!-- Tab Content Containers -->
+            <div id="tab-contents">
+                
+                <!-- Tab 1: Comercial -->
+                <div id="comercial-tab" class="tab-content block space-y-4">
+                    <h3 class="text-lg font-bold text-stone-900">Disciplina Comercial & Foco em Giro</h3>
+                    <p class="text-sm text-stone-600 leading-relaxed">
+                        Ao longo da consultoria, a Tork Automóveis priorizou a agilidade no atendimento e o giro contínuo de estoque, evitando carros parados no pátio por longos períodos.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+                        <div class="bg-[#FAF8F5] p-4 rounded-2xl border border-stone-200">
+                            <h4 class="font-bold text-stone-800 text-sm">Atingimento de Meta de Vendas</h4>
+                            <p class="text-xs text-stone-600 mt-1">
+                                Celebração do cumprimento da meta mensal de 7 unidades em maio/2026, culminando na entrega formal da Placa de Meta.
+                            </p>
+                        </div>
+                        <div class="bg-[#FAF8F5] p-4 rounded-2xl border border-stone-200">
+                            <h4 class="font-bold text-stone-800 text-sm">Expansão e Reposição de Pátio</h4>
+                            <p class="text-xs text-stone-600 mt-1">
+                                Evolução da capacidade de compra e reposição rápida de estoque, elevando o patamar de 9 para até 16 seminovos simultâneos.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 2: Marketing -->
+                <div id="marketing-tab" class="tab-content hidden space-y-4">
+                    <h3 class="text-lg font-bold text-stone-900">Produção de Vídeo & CapCut Pro</h3>
+                    <p class="text-sm text-stone-600 leading-relaxed">
+                        Thiago assumiu a criação dos vídeos comerciais, desenvolvendo um estilo de edição ágil que prende a atenção dos compradores de veículos na região.
+                    </p>
+                    <ul class="space-y-2 text-xs text-stone-700">
+                        <li class="flex items-start gap-2.5 bg-[#FAF8F5] p-3 rounded-xl border border-stone-200/80">
+                            <span class="text-[#C25E00] font-bold">&#10003;</span>
+                            <div>
+                                <strong>Cortes Dinâmicos:</strong> Eliminação de pausas de voz no áudio e inserção de elementos visuais animados para prender o espectador nos primeiros 3 segundos.
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-2.5 bg-[#FAF8F5] p-3 rounded-xl border border-stone-200/80">
+                            <span class="text-[#C25E00] font-bold">&#10003;</span>
+                            <div>
+                                <strong>Live Shops Temáticas:</strong> Vendas ao vivo transmitidas na loja com estúdio de duas telas para apresentar detalhes internos e externos do veículo.
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-2.5 bg-[#FAF8F5] p-3 rounded-xl border border-stone-200/80">
+                            <span class="text-[#C25E00] font-bold">&#10003;</span>
+                            <div>
+                                <strong>Campanhas na Loja Física:</strong> Ações promocionais combinadas com anúncios patrocinados para atrair visitas no showroom de Votuporanga.
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Tab 3: Operação Enxuta -->
+                <div id="operacao-tab" class="tab-content hidden space-y-4">
+                    <h3 class="text-lg font-bold text-stone-900">Eficiência Máxima em Equipe de 2 Pessoas</h3>
+                    <p class="text-sm text-stone-600 leading-relaxed">
+                        Destaque frequente nas reuniões de acompanhamento da consultoria devido à produtividade da gestão familiar de Thiago e Camila.
+                    </p>
+                    <div class="bg-[#FAF6EE] border border-amber-200/80 rounded-2xl p-4 text-xs text-amber-950 space-y-2">
+                        <p class="font-bold text-amber-900">Divisão Integrada de Tarefas:</p>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center pt-2">
+                            <div class="bg-white p-2.5 rounded-lg shadow-sm font-semibold border border-amber-100">Avaliação & Compras</div>
+                            <div class="bg-white p-2.5 rounded-lg shadow-sm font-semibold border border-amber-100">Atendimento WhatsApp</div>
+                            <div class="bg-white p-2.5 rounded-lg shadow-sm font-semibold border border-amber-100">Grav. & Edição Vídeos</div>
+                            <div class="bg-white p-2.5 rounded-lg shadow-sm font-semibold border border-amber-100">Financeiro & Entrega</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 4: Autoridade -->
+                <div id="autoridade-tab" class="tab-content hidden space-y-4">
+                    <h3 class="text-lg font-bold text-stone-900">Torkcast & Marca Institucional</h3>
+                    <p class="text-sm text-stone-600 leading-relaxed">
+                        Criação de conteúdo próprio e parcerias com influenciadores para posicionar a Tork Automóveis como referência de confiança em seminovos.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-[#FAF8F5] p-4 rounded-2xl border border-stone-200">
+                            <h4 class="font-bold text-stone-800 text-sm">Podcast Torkcast</h4>
+                            <p class="text-xs text-stone-600 mt-1">
+                                Gravação de episódios com convidados locais, gerando autoridade para a marca e atraindo empresários para a loja.
+                            </p>
+                        </div>
+                        <div class="bg-[#FAF8F5] p-4 rounded-2xl border border-stone-200">
+                            <h4 class="font-bold text-stone-800 text-sm">Eventos & Work Café</h4>
+                            <p class="text-xs text-stone-600 mt-1">
+                                Encontros de networking na própria loja física, promovendo relacionamento com parceiros de crédito e clientes da cidade.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Interactive Simulator Section -->
+        <section id="simulador" class="bg-[#FFFDF9] rounded-3xl p-6 sm:p-10 shadow-sm border border-stone-200/80 space-y-6">
+            <div class="border-b border-stone-200/60 pb-4">
+                <h2 class="text-2xl font-bold text-stone-900">Simulador Comercial de Giro & Faturamento</h2>
+                <p class="text-sm text-stone-500 mt-1">
+                    Ferramenta interativa ajustada ao tíquete médio real da Tork Automóveis (R$ 60.000,00). Movimente os seletores para projetar cenários de faturamento.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                <!-- Controls -->
+                <div class="space-y-5 bg-[#FAF8F5] p-6 rounded-2xl border border-stone-200/90">
+                    <div>
+                        <div class="flex justify-between text-sm font-bold text-stone-800 mb-2">
+                            <span>Quantidade de Veículos no Pátio:</span>
+                            <span id="stockValueDisplay" class="text-[#C25E00] font-extrabold text-base">15 carros</span>
+                        </div>
+                        <input type="range" id="stockRange" min="8" max="25" value="15" step="1" 
+                               class="w-full h-2 bg-stone-200 rounded-lg appearance-none cursor-pointer accent-[#C25E00]">
+                        <div class="flex justify-between text-[10px] text-stone-400 mt-1.5 font-medium">
+                            <span>8 carros (Início)</span>
+                            <span>15 (Atual)</span>
+                            <span>25 (Expansão)</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-sm font-bold text-stone-800 mb-2">
+                            <span>Taxa Estipulada de Giro Mensal (%):</span>
+                            <span id="turnoverDisplay" class="text-[#C25E00] font-extrabold text-base">50% do estoque</span>
+                        </div>
+                        <input type="range" id="turnoverRange" min="30" max="80" value="50" step="5" 
+                               class="w-full h-2 bg-stone-200 rounded-lg appearance-none cursor-pointer accent-[#C25E00]">
+                        <div class="flex justify-between text-[10px] text-stone-400 mt-1.5 font-medium">
+                            <span>30% (Conservador)</span>
+                            <span>50% (Média Tork)</span>
+                            <span>80% (Aceleração)</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-sm font-bold text-stone-800 mb-1">
+                            <span>Tíquete Médio do Seminovo:</span>
+                            <span class="text-stone-700 font-semibold text-xs">R$ 60.000,00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Simulation Results Output -->
+                <div class="bg-[#1C1B1A] text-stone-200 p-6 sm:p-8 rounded-2xl space-y-6 text-center lg:text-left flex flex-col justify-center shadow-sm">
+                    <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Projeção de Desempenho Mensal</span>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-stone-800/80 p-4 rounded-xl border border-stone-700/60">
+                            <span class="text-xs text-stone-400 block">Vendas Estimadas / Mês</span>
+                            <span id="calcSalesVolume" class="text-3xl font-black text-amber-400 mt-1 block">8 Veículos</span>
+                        </div>
+                        <div class="bg-stone-800/80 p-4 rounded-xl border border-stone-700/60">
+                            <span class="text-xs text-stone-400 block">Faturamento Bruto Projetado</span>
+                            <span id="calcRevenue" class="text-2xl sm:text-3xl font-black text-emerald-400 mt-1 block">R$ 480.000</span>
+                        </div>
+                    </div>
+
+                    <p class="text-xs text-stone-400 leading-relaxed italic">
+                        * A combinação entre investimento em tráfego de atração no WhatsApp e gravações dinâmicas de oferta sustenta altas taxas de giro de estoque.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#1C1B1A] text-stone-400 text-xs py-8 border-t border-stone-800 mt-12">
+        <div class="max-w-7xl mx-auto px-4 text-center space-y-2">
+            <p class="font-semibold text-stone-300">Tork Automóveis • Case de Sucesso Comercial Consultoria G30</p>
+            <p>Relatório sintético interativo desenvolvido para visualização dos resultados de vendas de Thiago e Camila Dourado.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. Sales vs Stock Combo Chart (Bar + Line) - Organic Earthy Styling
+            const ctxSalesVsStock = document.getElementById('salesVsStockChart').getContext('2d');
+            new Chart(ctxSalesVsStock, {
+                type: 'bar',
+                data: {
+                    labels: ['Nov/25', 'Dez/25', 'Jan/26', 'Fev/26', 'Mar/26', 'Abr/26', 'Mai/26 ★', 'Jun/26', 'Jul/26'],
+                    datasets: [
+                        {
+                            label: 'Unidades Vendidas',
+                            data: [4, 4, 5, 5, 6, 6, 7, 7, 8],
+                            backgroundColor: '#2E6F40', // Forest Sage Green
+                            borderRadius: 6,
+                            order: 2
+                        },
+                        {
+                            label: 'Estoque Disponível',
+                            data: [9, 9, 10, 11, 11, 11, 13, 13, 16],
+                            type: 'line',
+                            borderColor: '#C25E00', // Terracotta Clay
+                            backgroundColor: '#C25E00',
+                            borderWidth: 2.5,
+                            tension: 0.3,
+                            pointRadius: 4,
+                            order: 1
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: { boxWidth: 12, font: { size: 11, family: 'sans-serif' }, color: '#44403C' }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: (context) => ` ${context.dataset.label}: ${context.parsed.y} veículos`
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 18,
+                            grid: { color: '#E7E5E4' },
+                            ticks: { color: '#78716C' }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: '#78716C' }
+                        }
+                    }
+                }
+            });
+
+            // 2. Sales Channel Doughnut Chart - Natural Palette
+            const ctxChannels = document.getElementById('salesChannelChart').getContext('2d');
+            new Chart(ctxChannels, {
+                type: 'doughnut',
+                data: {
+                    labels: ['WhatsApp Direto (Nutrição)', 'Live Shops & Vídeos CapCut', 'Tráfego Pago / Anúncios', 'Presencial / Indicação / Eventos'],
+                    datasets: [{
+                        data: [35, 30, 20, 15],
+                        backgroundColor: ['#2E6F40', '#C25E00', '#D97706', '#78716C'],
+                        borderWidth: 2,
+                        borderColor: '#FFFDF9'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                boxWidth: 12,
+                                padding: 12,
+                                font: { size: 11, family: 'sans-serif' },
+                                color: '#44403C'
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Timeline Filtering Logic
+            const filterButtons = document.querySelectorAll('#timelineFilters .filter-btn');
+            const timelineItems = document.querySelectorAll('#timelineGrid .timeline-item');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    filterButtons.forEach(btn => {
+                        btn.classList.remove('bg-[#1C1B1A]', 'text-amber-50', 'active');
+                        btn.classList.add('bg-stone-100', 'text-stone-700');
+                    });
+                    button.classList.remove('bg-stone-100', 'text-stone-700');
+                    button.classList.add('bg-[#1C1B1A]', 'text-amber-50', 'active');
+
+                    const filter = button.getAttribute('data-filter');
+
+                    timelineItems.forEach(item => {
+                        if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            // Simulator Logic
+            const stockRange = document.getElementById('stockRange');
+            const turnoverRange = document.getElementById('turnoverRange');
+            const stockValueDisplay = document.getElementById('stockValueDisplay');
+            const turnoverDisplay = document.getElementById('turnoverDisplay');
+            const calcSalesVolume = document.getElementById('calcSalesVolume');
+            const calcRevenue = document.getElementById('calcRevenue');
+
+            function updateSimulator() {
+                const stock = parseInt(stockRange.value);
+                const turnover = parseInt(turnoverRange.value);
+                const ticket = 60000; // R$ 60.000 fixed average ticket
+
+                const salesVolume = Math.round(stock * (turnover / 100));
+                const revenue = salesVolume * ticket;
+
+                stockValueDisplay.textContent = `${stock} carros`;
+                turnoverDisplay.textContent = `${turnover}% do estoque`;
+                calcSalesVolume.textContent = `${salesVolume} Veículos`;
+                calcRevenue.textContent = revenue.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+            }
+
+            stockRange.addEventListener('input', updateSimulator);
+            turnoverRange.addEventListener('input', updateSimulator);
+            updateSimulator();
+        });
+
+        // Tab Switching Function
+        function switchTab(tabId) {
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.add('hidden'));
+
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('text-[#C25E00]', 'border-b-2', 'border-[#C25E00]', 'font-bold');
+                btn.classList.add('text-stone-500', 'font-semibold');
+            });
+
+            const targetTab = document.getElementById(tabId);
+            if (targetTab) {
+                targetTab.classList.remove('hidden');
+            }
+
+            const activeBtn = document.getElementById(`tab-btn-${tabId}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-stone-500', 'font-semibold');
+                activeBtn.classList.add('text-[#C25E00]', 'border-b-2', 'border-[#C25E00]', 'font-bold');
+            }
+        }
+    </script>
+</body>
+</html>
